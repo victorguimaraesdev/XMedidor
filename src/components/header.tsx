@@ -8,7 +8,6 @@ const Container = styled.div`
     justify-content: center;
     background-color: var(--secondaryColor);
     box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
-    /* border: 2px solid red; */
 `
 const ContainerImg = styled.div`
     display: flex;
@@ -17,7 +16,6 @@ const ContainerImg = styled.div`
     width: auto;
     height: auto;
     margin-bottom: 20px;
-    /* border: 2px solid red; */
 `
 const Img = styled.img`
     width: 300px;

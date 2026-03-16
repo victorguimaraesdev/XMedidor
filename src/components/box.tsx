@@ -201,14 +201,19 @@ export const Box = () => {
         }
 
         setModalOpen(true)
-
-        const totalBattery = selectCar.usable_battery_size
+        
+        const maxPower = Number(selectCar.dc_charger.max_power)
+        const totalBattery = Number(selectCar.usable_battery_size)
         const upCurrentPorcent = Number(currentPorcent)
         const upValueKW = Number(valueKW)
         const upPowerCharger = Number(powerCharger)
 
+        const calcPower = () => {
+            return maxPower <= upPowerCharger ? maxPower : upPowerCharger
+        }
+
         const missingPower = totalBattery * (100 - upCurrentPorcent) / 100
-        const timeHour = missingPower / upPowerCharger
+        const timeHour = missingPower / calcPower()
         const timeMinute = timeHour * 60
         const toPay = missingPower * upValueKW
 

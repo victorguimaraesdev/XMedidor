@@ -16,7 +16,6 @@ const createWindow = () => {
     const indexPath = path.join(app.getAppPath(), 'dist', 'index.html')
 
     window.loadFile(indexPath)
-
 }
 
 app.whenReady().then(createWindow)
